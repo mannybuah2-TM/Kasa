@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kasa — speak Twi, send text</title>
+  <meta name="description" content="Speak Akuapem Twi and get it written with ɛ and ɔ, ready to send.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kasa">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Kasa</h1>
+      <p>Speak · type · translate Twi</p>
+    </div>
+    <div class="top-actions">
+      <button id="btnHistory" class="icon-btn" aria-label="History" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg>
+      </button>
+      <button id="btnSettings" class="icon-btn" aria-label="Settings" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden>
+    <span>Add Kasa to your Home Screen: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span>
+    <button id="bannerClose" type="button" aria-label="Dismiss">✕</button>
+  </div>
+  <div id="demoTag" class="chip" hidden>Demo mode: sample text only. Connect a server in <b>config.js</b>.</div>
+
+  <div class="modes" role="group" aria-label="What are you writing?">
+    <button id="modeMessage" type="button" class="mode" aria-pressed="true">Message</button>
+    <button id="modeNote" type="button" class="mode" aria-pressed="false">Note</button>
+    <button id="modeTranslate" type="button" class="mode" aria-pressed="false">Translate</button>
+  </div>
+  <div id="noteMeta" class="note-meta" hidden><span>New note · </span><button id="btnAllNotes" type="button" class="link tiny">All notes</button></div>
+
+  <main class="card">
+    <div id="dirBar" class="dir-bar" hidden>
+      <span id="dirFrom" class="lang">Twi</span>
+      <button id="btnSwap" type="button" class="swap" aria-label="Swap languages">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14"/><path d="M14 4l4 4-4 4"/><path d="M20 16H6"/><path d="M10 12l-4 4 4 4"/></svg>
+      </button>
+      <span id="dirTo" class="lang">English</span>
+    </div>
+    <textarea id="text" lang="ak" rows="6"
+      placeholder="Hold the mic and speak Twi. Your words appear here. Fix anything, then send."
+      spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></textarea>
+
+    <div id="trPanel" class="tr-panel" hidden>
+      <div class="tr-row">
+        <button id="btnPaste" type="button" class="btn small">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>
+          Paste
+        </button>
+        <button id="btnTranslate" type="button" class="btn small primary">Translate</button>
+      </div>
+      <div class="out-label"><span id="outLabel">English</span>
+        <button id="btnListen" type="button" class="listen" aria-label="Read the translation aloud" hidden>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          Listen
+        </button>
+      </div>
+      <textarea id="out" rows="4" placeholder="The translation appears here." spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
+    </div>
+
+    <div class="keys" aria-label="Twi letters">
+      <span class="keys-label">Twi letters</span>
+      <button type="button" class="key" data-ch="ɛ">ɛ</button>
+      <button type="button" class="key" data-ch="ɔ">ɔ</button>
+      <button type="button" class="key" data-ch="Ɛ">Ɛ</button>
+      <button type="button" class="key" data-ch="Ɔ">Ɔ</button>
+      <span class="spacer"></span>
+      <button id="btnClear" type="button" class="ghost">Clear</button>
+    </div>
+
+    <div class="actions">
+      <button id="btnCopy" type="button" class="btn">Copy</button>
+      <button id="btnShare" type="button" class="btn">Share</button>
+      <button id="btnWhatsApp" type="button" class="btn wa">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.02-.2-.31a8.2 8.2 0 1 1 6.95 3.83Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.19 3.7 1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        WhatsApp
+      </button>
+    </div>
+  </main>
+
+  <footer class="dock">
+    <div id="status" class="status" role="status" aria-live="polite">Hold to talk · or tap once to start, tap again to stop</div>
+    <div class="mic-wrap">
+      <div class="ring" id="ring" aria-hidden="true"></div>
+      <button id="mic" class="mic" type="button" aria-label="Hold to talk, or tap to start and stop">
+        <svg class="i-mic" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5"/><path d="M8.5 21.5h7"/></svg>
+        <svg class="i-stop" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </div>
+    <button id="btnRetry" class="link" type="button" hidden>Try the last recording again</button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="dlgSettings">
+    <form method="dialog" class="sheet">
+      <div class="sheet-head"><h2>Settings</h2><button value="close" class="icon-btn" aria-label="Close">✕</button></div>
+
+      <label class="field">
+        <span>Access code</span>
+        <input id="setCode" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Given to you by the person who shared Kasa">
+      </label>
+
+      <label class="field">
+        <span>Twi dialect</span>
+        <select id="setDialect">
+          <option value="atw">Akuapem Twi</option>
+          <option value="twi">Asante Twi</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Tidy the text</span>
+        <select id="setTidy">
+          <option value="off">Leave exactly as heard</option>
+          <option value="cap">Capital letter at the start</option>
+          <option value="capdot">Capital letter and full stop</option>
+        </select>
+      </label>
+
+      <div class="field">
+        <button id="btnTest" type="button" class="btn small">Test connection</button>
+        <span id="testResult" class="hint"></span>
+      </div>
+
+      <div class="field">
+        <span>Corrections Kasa has learned <button id="btnDictClear" type="button" class="link tiny">clear all</button></span>
+        <p class="hint">When you fix the same word twice, Kasa starts fixing it for you.</p>
+        <ul id="dictList" class="dict"></ul>
+      </div>
+
+      <p class="hint fine">Your voice is sent to the speech service only while it is being written down. Kasa does not keep recordings. Your history stays on this phone.</p>
+    </form>
+  </dialog>
+
+  <dialog id="dlgHistory">
+    <form method="dialog" class="sheet">
+      <div class="sheet-head"><h2 id="histTitle">Recent messages</h2><button value="close" class="icon-btn" aria-label="Close">✕</button></div>
+      <ul id="histList" class="hist"></ul>
+      <p id="histEmpty" class="hint" hidden>Nothing yet. Messages you copy or send will appear here.</p>
+      <button id="btnHistClear" type="button" class="link tiny">Clear history</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlgNotes">
+    <form method="dialog" class="sheet">
+      <div class="sheet-head"><h2>My notes</h2><button value="close" class="icon-btn" aria-label="Close">✕</button></div>
+      <input id="notesSearch" class="search" type="search" placeholder="Search notes" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="row">
+        <button id="btnNotesNew" type="button" class="btn small">+ New note</button>
+        <button id="btnNotesExport" type="button" class="btn small">Export all</button>
+      </div>
+      <ul id="notesList" class="hist notes"></ul>
+      <p id="notesEmpty" class="hint" hidden>No notes yet.</p>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
