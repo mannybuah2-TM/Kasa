@@ -9,5 +9,5 @@
 // looks right before the server is ready.
 // ---------------------------------------------------------------------------
 window.KASA_CONFIG = {
-  API_URL: "",
+  API_URL: "https://kasa-api.mannybuah2.workers.dev",
 };
